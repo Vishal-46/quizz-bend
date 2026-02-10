@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Register{% endblock %}
+
+{% block content %}
+<section class="card">
+    <span class="pill">New account</span>
+    <h2>Register</h2>
+    <p>Use your email to create an account.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Create Account</button>
+    </form>
+
+    <div class="actions">
+        <a class="muted-link" href="/login/">Already have account? Login</a>
+    </div>
+</section>
+{% endblock %}

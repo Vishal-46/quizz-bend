@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Quiz{% endblock %}
+
+{% block content %}
+<section class="card">
+    <span class="pill">4 questions - 10 XP each</span>
+    <h2>Quiz</h2>
+    <p>Answer all questions to earn XP.</p>
+
+    <form method="POST">
+        {% csrf_token %}
+
+        {% for q in questions %}
+            <div>
+                <label for="{{ q.id }}">{{ q.text }}</label>
+                <input type="text" id="{{ q.id }}" name="{{ q.id }}" />
+            </div>
+        {% endfor %}
+
+        <button type="submit">Submit Answers</button>
+    </form>
+
+    {% if result %}
+        <div class="result">You answered {{ result.correct }} correctly and earned {{ result.awarded }} XP.</div>
+    {% endif %}
+
+    <div class="actions">
+        <a class="muted-link" href="/leaderboard/">View leaderboard</a>
+    </div>
+</section>
+{% endblock %}

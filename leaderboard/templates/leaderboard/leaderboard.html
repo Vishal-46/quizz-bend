@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+
+{% block title %}Leaderboard{% endblock %}
+
+{% block content %}
+<section class="card">
+    <span class="pill">Live ranking</span>
+    <h2>Leaderboard</h2>
+    <p>Ordered by total XP earned.</p>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Rank</th>
+                <th>User</th>
+                <th>XP</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for entry in entries %}
+                <tr>
+                    <td>{{ forloop.counter }}</td>
+                    <td>{{ entry.user.username }}</td>
+                    <td>{{ entry.xp }}</td>
+                </tr>
+            {% empty %}
+                <tr>
+                    <td colspan="3">No users yet.</td>
+                </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+
+    <div class="actions">
+        <a class="muted-link" href="/quiz/">Back to quiz</a>
+    </div>
+</section>
+{% endblock %}
